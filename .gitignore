@@ -1,2 +1,7 @@
 # Downloads (VERY IMPORTANT)
+venv/
+__pycache__/
 downloads/
+.env
+# IDEs and editors
+.vscode/

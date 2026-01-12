@@ -1,0 +1,175 @@
+# Flask yt-dlp Video Downloader
+
+A simple Flask-based web application to download videos using **yt-dlp**, with real-time download progress, video details, and a direct download button.
+
+This project is intended for **personal and educational use**.
+
+---
+
+## Features
+
+- Download videos from supported platforms via URL
+- Best available video + audio merged into MP4
+- Real-time download progress (polling-based)
+- Displays video metadata:
+  - Title
+  - Resolution
+  - FPS
+  - Video & audio codec
+  - Duration
+  - Bitrate
+  - File size
+- Safe filename handling
+- Direct download link after completion
+
+---
+
+## Tech Stack
+
+- **Backend:** Python, Flask
+- **Downloader:** yt-dlp
+- **Frontend:** HTML (Jinja2 templates)
+- **Progress Tracking:** yt-dlp progress hooks + JSON API
+
+---
+
+## Project Structure
+
+
+
+project/
+│
+├── app.py
+├── downloads/
+│ └── (downloaded videos)
+├── templates/
+│ └── index.html
+├── static/
+│ └── (optional CSS/JS)
+├── README.md
+
+
+---
+
+## Requirements
+
+- Python 3.9+
+- FFmpeg (required for merging audio & video)
+- Node.js (recommended for better extractor compatibility)
+
+---
+
+## Installation
+
+### 1. Clone the repository
+```bash
+git clone <your-repo-url>
+cd <project-folder>
+
+2. Create virtual environment (recommended)
+python -m venv venv
+source venv/bin/activate   # Linux/Mac
+venv\Scripts\activate      # Windows
+
+3. Install dependencies
+pip install flask yt-dlp
+
+4. Install FFmpeg
+
+Windows: https://ffmpeg.org/download.html
+
+Linux:
+
+sudo apt install ffmpeg
+
+
+Verify:
+
+ffmpeg -version
+
+Running the App
+python app.py
+
+
+Open your browser and visit:
+
+http://127.0.0.1:5000
+
+How It Works
+
+User submits a video URL
+
+Flask triggers yt-dlp download
+
+yt-dlp progress hooks update global progress state
+
+Frontend polls /progress endpoint
+
+After completion:
+
+Video details are displayed
+
+Download link becomes available
+
+API Endpoints
+/
+
+GET: Render homepage
+
+POST: Start video download
+
+/progress
+
+Returns JSON:
+
+{
+  "percent": 45,
+  "status": "downloading"
+}
+
+/download/<filename>
+
+Downloads the completed video file
+
+Notes & Limitations
+
+Designed for single-user usage
+
+Global progress state (not safe for concurrent users)
+
+No authentication
+
+No background task queue (blocking request)
+
+Legal Disclaimer
+
+This project is for educational purposes only.
+Downloading copyrighted content without permission may violate platform terms or local laws.
+You are responsible for how you use this software.
+
+Future Improvements
+
+Multi-user progress handling
+
+Background downloads (Celery / threading)
+
+Playlist support
+
+Format selection UI
+
+Authentication & rate limiting
+
+License
+
+MIT License (or choose whatever makes you happy)
+
+
+---
+
+If you want, I can:
+- Write a **professional GitHub description**
+- Create a **LICENSE file**
+- Improve this for **deployment (Gunicorn + Nginx)**
+- Convert it into a **Docker setup**
+
+No rush. Code ages faster than humans anyway.

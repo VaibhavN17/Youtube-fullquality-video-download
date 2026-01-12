@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube Downloader</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .box {
+            max-width: 520px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .msg {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 22px;
+            width: 0%;
+            background: #4caf50;
+            text-align: center;
+            color: #fff;
+            font-size: 12px;
+            line-height: 22px;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>YouTube Video Downloader</h2>
+
+    <form method="POST" onsubmit="startProgress()">
+        <input type="text" name="url" placeholder="Paste YouTube URL here" required>
+        <button type="submit">Download</button>
+    </form>
+
+    <!-- Progress bar -->
+    <div class="progress-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+
+    {% if message %}
+        <div class="msg">{{ message }}</div>
+    {% endif %}
+
+    {% if filename %}
+        <p>
+            <a href="{{ url_for('download_file', filename=filename) }}">
+                Download {{ filename }}
+            </a>
+        </p>
+    {% endif %}
+
+    {% if details %}
+        <hr>
+        <h3>Video Details</h3>
+        <ul>
+            <li><b>Title:</b> {{ details.title }}</li>
+            <li><b>Resolution:</b> {{ details.resolution }}</li>
+            <li><b>FPS:</b> {{ details.fps }}</li>
+            <li><b>Video Codec:</b> {{ details.video_codec }}</li>
+            <li><b>Audio Codec:</b> {{ details.audio_codec }}</li>
+            <li><b>Duration:</b> {{ details.duration }} minutes</li>
+            <li><b>Bitrate:</b> {{ details.bitrate_kbps }} kbps</li>
+            <li><b>File Size:</b> {{ details.filesize_mb }} MB</li>
+        </ul>
+    {% endif %}
+</div>
+
+<script>
+function startProgress() {
+    const container = document.getElementById("progressContainer");
+    const bar = document.getElementById("progressBar");
+
+    container.style.display = "block";
+    bar.style.width = "0%";
+    bar.textContent = "0%";
+
+    const interval = setInterval(async () => {
+        try {
+            const res = await fetch("/progress");
+            const data = await res.json();
+
+            bar.style.width = data.percent + "%";
+            bar.textContent = data.percent + "%";
+
+            if (data.percent >= 100) {
+                clearInterval(interval);
+            }
+        } catch (e) {
+            clearInterval(interval);
+        }
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
